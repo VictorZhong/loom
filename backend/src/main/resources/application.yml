@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: loom-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/gp_tools}
+    username: ${DB_USER:loom}
+    password: ${DB_PASSWORD:loom}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: gp_tools
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    schemas: gp_tools
+    default-schema: gp_tools
+    create-schemas: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.acme.loom: INFO
